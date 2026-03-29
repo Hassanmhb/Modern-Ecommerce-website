@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MHB Ecommerce Store | Login & Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="home.css">
+    <link rel="shortcut icon" href="./images/shopping.png" type="image/x-icon">
+</head>
+<body>
+
+<div id="loader-wrapper" style="display: none;">
+    <div class="loader-content">
+        <svg class="cart-icon" viewBox="0 0 24 24" fill="currentColor" style="width: 60px; color: #ff5e92; animation: drive 1.2s infinite linear;">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+        </svg>
+        <h2 style="letter-spacing: 3px; margin-top: 10px; color: white;">Welcome to our <span style="color:#bd79d8">STORE</span></h2>
+    </div>
+</div>
+
+<div id="container" class="container sign-up">
+    <div class="dynamic-heading-wrapper">
+        <h1 class="pink-bg-heading sign-up-text">Create Account</h1>
+        <h1 class="pink-bg-heading sign-in-text">Welcome Back</h1>
+    </div>
+
+    <div class="row">
+        <div class="col align-items-center flex-col sign-up">
+            <div class="form-wrapper align-items-center">
+                <div class="form sign-up">
+                    <div class="input-group"><i class='bx bxs-user'></i><input type="text" id="signup-username" placeholder="Username"></div>
+                    <div class="input-group"><i class='bx bx-mail-send'></i><input type="email" id="signup-email" placeholder="Email"></div>
+                    <div class="input-group"><i class='bx bxs-lock-alt'></i><input type="password" id="signup-password" placeholder="Password"></div>
+                    <button id="signup-btn" class="main-btn">Sign up</button>
+                    <div class="divider"><span>OR</span></div>
+                    <button id="google-btn-signup" class="google-btn">
+                        <i class='bx bxl-google' style="color: #DB4437; font-size: 1.5rem;"></i> Continue with Google
+                    </button>
+                    <p>Already have an account? <b onclick="toggle()" class="pointer">Sign in here</b></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col align-items-center flex-col sign-in">
+            <div class="form-wrapper align-items-center">
+                <div class="form sign-in">
+                    <div class="input-group"><i class='bx bxs-user'></i><input type="email" id="login-email" placeholder="Email"></div>
+                    <div class="input-group"><i class='bx bxs-lock-alt'></i><input type="password" id="login-password" placeholder="Password"></div>
+                    <button id="login-btn" class="main-btn">Sign in</button>
+                    <div class="divider"><span>OR</span></div>
+                    <button id="google-btn-login" class="google-btn">
+                        <i class='bx bxl-google' style="color: #DB4437; font-size: 1.5rem;"></i> Continue with Google
+                    </button>
+                    <p>Don't have an account? <b onclick="toggle()" class="pointer">Sign up here</b></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row content-row">
+        <div class="col align-items-center flex-col"><div class="text sign-in"><h2>Cunflans Store</h2></div></div>
+        <div class="col align-items-center flex-col"><div class="text sign-up"><h2>Cunflans Store</h2></div></div>
+    </div>
+    <p id="msg"></p>
+</div>
+
+<script src="toggle.js"></script>
+<script type="module" src="./indexfirebase.js"></script>
+<script type="module" src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce Store | Dashboard</title>
+    <link rel="stylesheet" href="products.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="shortcut icon" href="./images/shopping.png" type="image/x-icon">
+
+</head>
+<body>
+
+<section class="hero">
+    <nav>
+        <div class="logo">Ecommerce Store</div>
+        <div class="nav-actions">
+            <button class="nav-btn primary" onclick="openModal()"><i class='bx bx-plus'></i> Add Product</button>
+            <button class="nav-btn accent" id="logoutBtn">Logout</button>
+        </div>
+    </nav>
+    <h1>Store Dashboard</h1>
+    <div class="search-container" id="searchWrapper">
+        <input type="text" id="searchInput" placeholder="Search name or category...">
+        <i class='bx bx-search' id="searchIcon"></i>
+    </div>
+</section>
+
+<div class="product-section">
+    <div class="grid" id="productGrid"></div>
+    <div id="noProductMsg">
+        <i class='bx bx-search-alt'></i>
+        <p>No products found!</p>
+    </div>
+</div>
+
+<div id="productModal">
+    <div class="modal-content">
+        <h3>Product Details</h3>
+        
+        <div class="image-input-box">
+            <label>Upload File:</label>
+            <input type="file" id="pImage" accept="image/*">
+            <div class="or-divider"><span>OR</span></div>
+            <label>Paste Image URL:</label>
+            <input type="text" id="pImageUrl" placeholder="https://example.com/image.jpg">
+        </div>
+
+        <input type="text" id="pName" placeholder="Product Name">
+        
+        <select id="pCategory">
+            <option value="" disabled selected>Select Category</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Home Decor">Home Decor</option>
+            <option value="Accessories">Accessories</option>
+        </select>
+
+        <textarea id="pDesc" placeholder="Short Description"></textarea>
+        
+        <div class="input-row">
+            <input type="number" id="pPrice" placeholder="Price">
+            <input type="number" id="pDiscount" placeholder="Discount Price">
+        </div>
+        
+        <button class="nav-btn primary full-width" id="uploadBtn">Save Product</button>
+        <button class="cancel-link" onclick="closeModal()">Cancel</button>
+    </div>
+</div>
+
+
+<div id="logoutModal" class="custom-modal">
+    <div class="modal-card">
+        <div class="icon-box">
+            <i class='bx bx-log-out-circle'></i>
+        </div>
+        <h3>Are you sure?</h3>
+        <p>Do you really want to log out of your account?</p>
+        <div class="modal-actions">
+            <button class="modal-btn cancel" onclick="closeLogoutModal()">Cancel</button>
+            <button class="modal-btn confirm" id="confirmLogout">Logout</button>
+        </div>
+    </div>
+</div>
+
+
+<div id="deleteModal" class="custom-modal">
+    <div class="modal-card">
+        <div class="icon-box" style="color: #ff4d4d;"><i class='bx bx-trash'></i></div>
+        <h3>Delete Product?</h3>
+        <p>Do you really want to delete this product? This action cannot be undone.</p>
+        <div class="modal-actions">
+            <button class="modal-btn cancel" onclick="closeDeleteModal()">Cancel</button>
+            <button class="modal-btn confirm" id="confirmDeleteBtn" style="background: #ff4d4d;">Delete</button>
+        </div>
+    </div>
+</div>
+
+<div id="alertModal" class="custom-modal">
+    <div class="modal-card">
+        <div class="icon-box" style="color: #f39c12;"><i class='bx bx-error-circle'></i></div>
+        <h3>Image Required!</h3>
+        <p>Please upload an image or paste an image URL.</p>
+        <div class="modal-actions">
+            <button class="modal-btn confirm" onclick="closeAlertModal()" style="background: #f39c12; width: 100%;">Okay</button>
+        </div>
+    </div>
+</div>
+
+
+<script type="module" src="products.js"></script>
+</body>
+</html>
